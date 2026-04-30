@@ -5,25 +5,38 @@
 
 ## File Overview
 
-| File | Description |
-|---|---|
-| `svg_scaling_laws.ipynb` | Main self-contained Colab notebook (run this) |
-| `report.tex` / `report.pdf` | LaTeX report with full results and analysis |
-| `svg_scaling_results/` | All output artefacts produced by the notebook |
+```
+notebooks/
+├── pj2490-ML_Optional_Project.ipynb   # Main self-contained Colab notebook (run this)
+├── pj2490-ML_Optional_Project.pdf     # Full project report with results and analysis
+├── README.md                          # This file
+└── svg_scaling_results/               # All output artefacts produced by the notebook
+    ├── sp_results.json                # SP val/train losses and timing for all 5 sizes
+    ├── mup_results.json               # µP val/train losses and timing for all 5 sizes
+    ├── final_summary.json             # Power-law fit, perplexity, generation metrics
+    ├── lr_sweep_sp.png                # SP LR sweep curve
+    ├── lr_sweep_comparison.png        # SP vs µP LR sweep comparison
+    ├── training_curves.png            # Train/val loss curves for all 10 models
+    ├── scaling_curves.png             # Val loss vs parameter count with power-law fit
+    ├── length_dist.png                # SVG character-length distribution
+    └── samples/
+        ├── uncond_t0.5_*.svg          # 10 unconditional samples at temperature 0.5
+        ├── uncond_t0.8_*.svg          # 10 unconditional samples at temperature 0.8
+        ├── uncond_t1.0_*.svg          # 10 unconditional samples at temperature 1.0
+        └── prefix_*_*.svg            # 10 prefix-conditioned completions (5 prefixes × 2)
+```
 
 ## How to Reproduce Results
 
 ### 1. Open in Google Colab
 
-Upload `svg_scaling_laws.ipynb` to [colab.research.google.com](https://colab.research.google.com) and set the runtime to **GPU (A100 recommended)** via Runtime → Change runtime type.
+Upload `pj2490-ML_Optional_Project.ipynb` to [colab.research.google.com](https://colab.research.google.com). The notebook is configured for **Colab Pro with A100 GPU**.
 
-### 2. Mount Google Drive (optional but recommended)
+### 2. Mount Google Drive (recommended)
 
 Run the **Drive mount cell** near the top. Checkpoints will be saved to `MyDrive/svg_scaling/checkpoints/` so training survives session disconnects. If Drive mounting fails the notebook falls back to `/content/checkpoints` (local only).
 
 ### 3. Run cells top to bottom
-
-Each section is independent once the cells above it have run:
 
 | Cell(s) | What it does | Estimated time (A100) |
 |---|---|---|
@@ -45,21 +58,6 @@ Each section is independent once the cells above it have run:
 ### 4. Resuming after a disconnect
 
 Each model training cell checks for a `*_final.pt` checkpoint before training. If it exists the cell loads results from disk and skips training. Mid-run progress is saved every 200 steps to `*_latest.pt` on Drive and resumes automatically on the next run.
-
-## Output Files (`svg_scaling_results/`)
-
-| File | Contents |
-|---|---|
-| `sp_results.json` | SP val/train losses and timing for all 5 sizes |
-| `mup_results.json` | µP val/train losses and timing for all 5 sizes |
-| `final_summary.json` | Aggregated metrics: power-law fit, perplexity, generation stats |
-| `lr_sweep_sp.png` | SP LR sweep curve |
-| `lr_sweep_comparison.png` | SP vs µP LR sweep comparison |
-| `training_curves.png` | Train/val loss curves for all 10 models |
-| `scaling_curves.png` | Val loss vs parameter count with power-law fit |
-| `length_dist.png` | SVG character-length distribution after preprocessing |
-| `samples/uncond_t*.svg` | 30 unconditionally generated SVGs (3 temperatures) |
-| `samples/prefix*.svg` | 10 prefix-conditioned completions |
 
 ## Key Hyperparameters
 
