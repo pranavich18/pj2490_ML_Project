@@ -1,0 +1,37 @@
+{
+  "tiny": {
+    "run_name": "sp_tiny",
+    "n_params": 1377408,
+    "best_val_loss": 0.558396360874176,
+    "total_time_s": 80.00710725784302,
+    "final_val_loss": 0.5557891303214474
+  },
+  "small": {
+    "run_name": "sp_small",
+    "n_params": 3541440,
+    "best_val_loss": 0.5132580161094665,
+    "total_time_s": 85.43883442878723,
+    "final_val_loss": 0.5110929483088894
+  },
+  "medium": {
+    "run_name": "sp_medium",
+    "n_params": 12391296,
+    "best_val_loss": 0.5248870915174484,
+    "total_time_s": 139.68459582328796,
+    "final_val_loss": 0.5219569797965063
+  },
+  "large": {
+    "run_name": "sp_large",
+    "n_params": 33827328,
+    "best_val_loss": 0.9654371571540833,
+    "total_time_s": 295.1679973602295,
+    "final_val_loss": 1.532589921052905
+  },
+  "xl": {
+    "run_name": "sp_xl",
+    "n_params": 88492800,
+    "best_val_loss": 1.0138309609889984,
+    "total_time_s": 609.9362607002258,
+    "final_val_loss": 2.0304973747419273
+  }
+}
